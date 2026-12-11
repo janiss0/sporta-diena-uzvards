@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vidējā ātruma aprēķins</title>
+    <title>Vidējā ātruma kalkulators</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -61,45 +61,18 @@
     <div class="card">
         <h2>Vidējā ātruma kalkulators</h2>
         
-        <label for="distance">Distance (metros - $s$):</label>
+        <label for="distance">Distance (metros - s):</label>
         <input type="number" id="distance" placeholder="Piemēram, 100">
 
-        <label for="time">Laiks (sekundēs - $t$):</label>
+        <label for="time">Laiks (sekundēs - t):</label>
         <input type="number" id="time" placeholder="Piemēram, 9.58">
 
-        <button onclick="calculateSpeed()">Aprēķināt</button>
+        <button id="calcButton">Aprēķināt</button>
 
         <div id="result"></div>
     </div>
 
-    <script>
-        function calculateSpeed() {
-            // Iegūstam ievadītās vērtības un pārvēršam tās skaitļos
-            const distance = parseFloat(document.getElementById('distance').value);
-            const time = parseFloat(document.getElementById('time').value);
-            const resultDiv = document.getElementById('result');
-
-            // Pārbaudām, vai ievadīti derīgi dati
-            if (isNaN(distance) || isNaN(time)) {
-                resultDiv.textContent = "Lūdzu, ievadi skaitļus abos lauciņos!";
-                resultDiv.style.color = "red";
-                return;
-            }
-
-            if (time <= 0) {
-                resultDiv.textContent = "Laikam jābūt lielākam par 0!";
-                resultDiv.style.color = "red";
-                return;
-            }
-
-            // Aprēķinām ātrumu v = s / t
-            const speed = distance / time;
-
-            // Izvadam rezultātu, noapaļojot līdz 2 zīmēm aiz komata (.toFixed(2))
-            resultDiv.textContent = `Vidējais ātrums: ${speed.toFixed(2)} m/s`;
-            resultDiv.style.color = "#333";
-        }
-    </script>
-
+    <!-- Piesaistām atsevišķu JavaScript failu -->
+    <script src="script.js" defer></script>
 </body>
 </html>
