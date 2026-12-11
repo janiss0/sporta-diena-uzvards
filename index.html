@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vidējā ātruma aprēķins</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 50px;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            max-width: 350px;
+        }
+        h2 {
+            font-size: 1.2rem;
+            color: #333;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #555;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            width: 100%;
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Vidējā ātruma kalkulators</h2>
+        
+        <label for="distance">Distance (metros - $s$):</label>
+        <input type="number" id="distance" placeholder="Piemēram, 100">
+
+        <label for="time">Laiks (sekundēs - $t$):</label>
+        <input type="number" id="time" placeholder="Piemēram, 9.58">
+
+        <button onclick="calculateSpeed()">Aprēķināt</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function calculateSpeed() {
+            // Iegūstam ievadītās vērtības un pārvēršam tās skaitļos
+            const distance = parseFloat(document.getElementById('distance').value);
+            const time = parseFloat(document.getElementById('time').value);
+            const resultDiv = document.getElementById('result');
+
+            // Pārbaudām, vai ievadīti derīgi dati
+            if (isNaN(distance) || isNaN(time)) {
+                resultDiv.textContent = "Lūdzu, ievadi skaitļus abos lauciņos!";
+                resultDiv.style.color = "red";
+                return;
+            }
+
+            if (time <= 0) {
+                resultDiv.textContent = "Laikam jābūt lielākam par 0!";
+                resultDiv.style.color = "red";
+                return;
+            }
+
+            // Aprēķinām ātrumu v = s / t
+            const speed = distance / time;
+
+            // Izvadam rezultātu, noapaļojot līdz 2 zīmēm aiz komata (.toFixed(2))
+            resultDiv.textContent = `Vidējais ātrums: ${speed.toFixed(2)} m/s`;
+            resultDiv.style.color = "#333";
+        }
+    </script>
+
+</body>
+</html>
